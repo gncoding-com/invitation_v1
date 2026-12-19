@@ -11,8 +11,9 @@
 | 01 | 모바일 청첩장 만들기 (입력 방식 결정, 레퍼런스 확인, 8개 영역 구현) | [plans/01-wedding-invite.md](plans/01-wedding-invite.md) | 통과 (13개 중 13개, 1개는 수정 후 통과) |
 | 02 | 샘플 사진을 실제 웨딩 사진으로 바꾸기 (Unsplash, 얼굴 없는 사진) | [plans/02-sample-photos.md](plans/02-sample-photos.md) | 통과 (6개 중 6개) |
 | 03 | 사진 추가 + 스크롤 연출 16가지 | [plans/03-wow-effects.md](plans/03-wow-effects.md) | 통과 (9개 중 9개, 2개는 수정 후 통과) |
+| 04 | 내 사진 폴더(my_photos) + form.txt로 내 정보 넣기 | [plans/04-my-info.md](plans/04-my-info.md) | 통과 (6개 중 6개) |
 
-- 최종 결과물: `app/index.html`, `app/content.js`, `app/photos/` (사진 11장)
+- 최종 결과물: `app/index.html`, `app/content.js`, `app/photos/` (예시 사진 20장). 재현할 때는 04회차에서 `form.txt`·`my_photos/`의 내 정보·내 사진으로 바뀐다.
 - 최종 완성 화면: `screens/cover.png`(첫 화면), `screens/final.png`(전체)
 - 기준 문서: `concept.md` (컨셉·디자인 가이드), `mockup.html` (화면 목업)
 

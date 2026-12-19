@@ -402,16 +402,24 @@
   // 2 인사말
   $('greeting-title').textContent = C.greeting.title;
   lineSpans($('greeting'), C.greeting.lines);
+  // 혼주: 비어 있는 부모님 이름은 빼고 쓴다 ("이미경의 장남 도윤", 둘 다 없으면 "장남 도윤")
   [g, b].forEach(function (p, i) {
-    if (i) $('parents').appendChild(document.createElement('br'));
-    $('parents').appendChild(document.createTextNode(p.father + ' '));
-    $('parents').appendChild(el('span', { 'class': 'dot', text: '·' }));
-    $('parents').appendChild(document.createTextNode(' ' + p.mother + '의 ' + p.relation + ' '));
-    $('parents').appendChild(el('b', { text: p.first }));
+    var box = $('parents');
+    if (i) box.appendChild(document.createElement('br'));
+    var names = [p.father, p.mother].filter(function (x) { return x && String(x).trim(); });
+    names.forEach(function (n, k) {
+      if (k) { box.appendChild(document.createTextNode(' ')); box.appendChild(el('span', { 'class': 'dot', text: '·' })); box.appendChild(document.createTextNode(' ')); }
+      box.appendChild(document.createTextNode(n));
+    });
+    box.appendChild(document.createTextNode((names.length ? '의 ' : '') + p.relation + ' '));
+    box.appendChild(el('b', { text: p.first }));
   });
 
   // 3 연락하기
-  [['신랑에게 연락하기', g.phone], ['신부에게 연락하기', b.phone]].forEach(function (row) {
+  // 연락처가 빈 사람은 줄을 빼고, 둘 다 없으면 영역을 뺀다
+  var phones = [['신랑에게 연락하기', g.phone], ['신부에게 연락하기', b.phone]].filter(function (r) { return r[1] && String(r[1]).trim(); });
+  if (!phones.length) $('contacts').parentNode.hidden = true;
+  phones.forEach(function (row) {
     var tel = row[1].replace(/[^0-9]/g, '');
     $('contacts').appendChild(el('div', { 'class': 'contact-row' }, [
       el('span', { text: row[0] }),
@@ -507,14 +515,17 @@
   $('map').src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed';
   $('naver').href = 'https://map.naver.com/p/search/' + q;
   $('kakao').href = 'https://map.kakao.com/link/search/' + q;
-  C.transport.forEach(function (t) {
+  (C.transport || []).filter(function (t) { return t.text && String(t.text).trim(); }).forEach(function (t) {
     $('transport').appendChild(el('div', { 'class': 't-card' }, [icon(t.type), el('div', null, [el('b', { text: t.title }), el('p', { text: t.text })])]));
   });
   $('copy-address').addEventListener('click', function () { copy(addr, '주소를 복사했어요'); });
 
   // 7 마음 전하실 곳
   lines($('notice'), C.accounts.notice);
-  [['신랑측 계좌번호', C.accounts.groom], ['신부측 계좌번호', C.accounts.bride]].forEach(function (group, gi) {
+  // 계좌가 없는 쪽은 빼고, 양쪽 다 없으면 영역을 뺀다
+  var accGroups = [['신랑측 계좌번호', C.accounts.groom || []], ['신부측 계좌번호', C.accounts.bride || []]].filter(function (gr) { return gr[1].length; });
+  if (!accGroups.length) $('accounts').parentNode.hidden = true;
+  accGroups.forEach(function (group, gi) {
     var body = el('div', { 'class': 'fold-body', id: 'fold-' + gi });
     body.hidden = true;
     group[1].forEach(function (a) {
@@ -545,7 +556,8 @@
   $('s1-date').textContent = Y + '. ' + pad(M) + '. ' + pad(D) + '. ' + EN_WEEK[new Date(Date.UTC(Y, M - 1, D)).getUTCDay()];
 
   // 우리의 이야기 (E12)
-  C.story.forEach(function (s, i) {
+  if (!C.story || !C.story.length) $('story').hidden = true;
+  (C.story || []).forEach(function (s, i) {
     $('story-track').appendChild(el('div', { 'class': 'story-card' }, [el('img', { src: s.photo, alt: '' }), el('b', { text: s.year }), el('p', { text: s.text })]));
     $('story-dots').appendChild(el('i', { 'class': i ? '' : 'on' }));
   });
