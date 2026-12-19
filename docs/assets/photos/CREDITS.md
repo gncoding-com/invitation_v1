@@ -20,9 +20,4 @@
 | g10.jpg | 흰색·녹색 꽃다발 | nikki gibson | https://unsplash.com/photos/UQl_-yabQiA | photo-1595467959554-9ffcbf37f10f | 1000 · 78 |
 | g11.jpg | 꽃다발 위 결혼반지 | Beatriz Pérez Moya | https://unsplash.com/photos/M2T1j-6Fn8w | photo-1515934751635-c81c6bc9a2d8 | 1000 · 78 |
 | g12.jpg | 잔디밭을 걷는 커플 (멀리서) | Adele De Bruyn | https://unsplash.com/photos/2aWbDpMXGpU | photo-1615809851031-b6a52b8288b9 | 1000 · 78 |
-| story1.jpg | 잔디 공원을 걷는 신랑 신부 뒷모습 | Ben Atkins | https://unsplash.com/photos/r4SnSfPyYKo | photo-1775126964899-ae7b573d77e9 | 1000 · 78 |
-| story2.jpg | 손잡고 언덕을 오르는 커플 | Alexander Mass | https://unsplash.com/photos/SoLdowyMab8 | photo-1782787539438-9fd1b3d736a4 | 1000 · 78 |
-| story3.jpg | 숲속을 걷는 신랑 신부 뒷모습 | Jaakko Perälä | https://unsplash.com/photos/AZLuNOtsU8U | photo-1721635238761-569bcfb3b88e | 1000 · 78 |
-| story4.jpg | 흰 구두 옆 꽃다발 | Stacey Vandas | https://unsplash.com/photos/c6w8Sef2EjM | photo-1721176411936-a28a77f75896 | 1000 · 78 |
 | scene1.jpg | 하늘 아래 손잡은 두 사람 실루엣 | Jonathan Borba | https://unsplash.com/photos/qRNctETJJ_c | photo-1550713450-94c9b4fc9f25 | 1400 · 78 |
-| scene2.jpg | 흰 꽃 웨딩 아치 | Soulseeker - Creative Photography | https://unsplash.com/photos/aRQrz0fclB8 | photo-1670529776180-60e4132ab90c | 1400 · 78 |
