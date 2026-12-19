@@ -43,7 +43,7 @@
 | 배포 | Netlify Drop (https://app.netlify.com/drop) — `app` 폴더를 끌어다 놓기 |
 | 설치가 필요한 것 | 없음 |
 
-샘플 사진은 `docs/assets/photos/`에 있다. 만들 때 `app/photos/`로 복사해서 쓴다. (cover.jpg, g1.jpg ~ g9.jpg, ending.jpg)
+샘플 사진은 `docs/assets/photos/`에 있다. 만들 때 `app/photos/`로 복사해서 쓴다. 파일 목록과 출처(Unsplash 무료 사진, 작가·사진 페이지)는 `docs/assets/photos/CREDITS.md`에 있다. 얼굴이 또렷한 사진은 쓰지 않는다 (초상권). 뒷모습·손·소품·멀리서 찍은 사진만 쓴다.
 
 ## 5. 레퍼런스 (2026-12-19 확인)
 
