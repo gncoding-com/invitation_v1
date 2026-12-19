@@ -10,10 +10,14 @@
 </p>
 
 <p align="center">
-  <img src="docs/screens/readme-1-cover.png" width="190" alt="첫 화면: 사진 위 큰 날짜와 흩날리는 꽃잎">
-  <img src="docs/screens/readme-2-gallery.png" width="190" alt="갤러리 지나온 순간들">
-  <img src="docs/screens/readme-3-wedding.png" width="190" alt="예식일 달력과 D-day">
-  <img src="docs/screens/readme-4-account.png" width="190" alt="마음 전하실 곳: 계좌 복사">
+  <img src="docs/screens/readme-1-cover.png" width="200" alt="첫 화면: 사진 위 큰 날짜와 흩날리는 꽃잎">
+  <img src="docs/screens/readme-2-gallery.png" width="200" alt="갤러리 지나온 순간들">
+  <img src="docs/screens/readme-3-wedding.png" width="200" alt="예식일 달력과 D-day">
+</p>
+<p align="center">
+  <img src="docs/screens/readme-4-location.png" width="200" alt="오시는 길: 지도와 교통 안내">
+  <img src="docs/screens/readme-5-account.png" width="200" alt="마음 전하실 곳: 계좌 복사">
+  <img src="docs/screens/readme-6-ending.png" width="200" alt="마지막 화면: 감사합니다">
 </p>
 
 ## 이런 걸 할 수 있어요

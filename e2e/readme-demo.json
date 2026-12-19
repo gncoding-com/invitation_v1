@@ -8,6 +8,6 @@
   { "swipe": 200 }, { "wait": 1600 },
   { "tap": ".t-tab:nth-child(2)" }, { "wait": 900 },
   { "swipe": 200 }, { "wait": 1500 },
-  { "swipe": 200 }, { "wait": 1900 },
+  { "swipe": 200 }, { "wait": 3800 },
   { "tap": "#pager button:nth-child(1)" }, { "wait": 1600 }
 ]
