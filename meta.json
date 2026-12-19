@@ -1,0 +1,20 @@
+{
+  "slug": "wedding-invite",
+  "title": "모바일 청첩장",
+  "level": 1,
+  "keyword": "",
+  "hooks": {
+    "opening": ["", ""],
+    "plan": ["", ""],
+    "dev": ["", ""],
+    "done": ["", ""]
+  },
+  "subs": {
+    "plan": "",
+    "dev": "",
+    "done": ""
+  },
+  "featuredPrompts": [],
+  "dmItems": ["전체 기획서 + 화면 목업", "단계별 개발 · 테스트 프롬프트", "똑같이 만드는 시작 프롬프트 + 사용 가이드"],
+  "accent": "#C8FF4D"
+}

@@ -1,0 +1,5 @@
+# 패키징 결과 (zip)
+dist/
+# 영상 녹화·렌더링 중간 산출물
+.capture/demo.webm
+node_modules/
