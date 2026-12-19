@@ -30,7 +30,10 @@
   .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   .wrap { max-width: 430px; margin: 0 auto; background: var(--bg); overflow: hidden; overflow: clip; box-shadow: 0 0 40px rgba(0,0,0,.06); }
-  section { padding: 88px 28px; text-align: center; }
+  /* 11회차: 영역마다 한 화면. 넘치는 내용은 .fit을 줄여서 맞춘다 */
+  section { height: 100vh; height: 100svh; overflow: hidden; padding: 64px 24px 84px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .fit { width: 100%; transform-origin: 50% 50%; }
+  html.paged, html.paged body { overflow: hidden; overscroll-behavior: none; }
   section[hidden] { display: none; }
   .alt { background: var(--bg2); }
   .label { font-family: var(--en); font-weight: 500; font-size: 13px; letter-spacing: .32em; color: var(--point); text-transform: uppercase; }
@@ -57,7 +60,7 @@
   @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(2.1); opacity: 0; } }
 
   /* 1 커버 */
-  .cover { position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; color: #fff; overflow: hidden; }
+  .cover { position: relative; display: block; padding: 0; color: #fff; }
   .cover-photo { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
   .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 2.4s cubic-bezier(.2,.7,.2,1) both; }
   .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.5)); }
@@ -70,22 +73,27 @@
   .cover-names { font-weight: 700; font-size: 19px; letter-spacing: .08em; margin-bottom: 12px; }
   .cover-names .ch { display: inline-block; animation: chIn .7s cubic-bezier(.2,.7,.2,1) both; }
   .cover-meta { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.9); animation: fadeIn 1s ease 2.2s both; }
-  .scroll-hint { position: absolute; z-index: 3; left: 50%; bottom: 30px; width: 26px; height: 32px; margin-left: -13px; pointer-events: none; animation: fadeIn 1s ease 2.6s both; }
-  .scroll-hint svg { display: block; width: 26px; height: 32px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: bob 1.8s ease-in-out infinite; }
+  /* 위아래 이동 버튼 (세 줄 꺾쇠) */
+  .nav-btn { position: fixed; z-index: 120; left: 50%; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; color: #8A817A; transition: opacity .3s ease, color .3s ease; }
+  .nav-btn svg { display: block; width: 26px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: bob 1.8s ease-in-out infinite; }
+  .nav-btn.next { bottom: 18px; }
+  .nav-btn.prev { top: 12px; }
+  .nav-btn.next.intro { animation: fadeIn 1s ease 2.6s both; }
+  .nav-btn.off { opacity: 0; pointer-events: none; }
+  html.on-dark .nav-btn { color: #fff; }
 
   /* 터치 하트 */
   .tap-heart { position: fixed; z-index: 300; left: 0; top: 0; pointer-events: none; }
   .tap-heart svg { display: block; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 2px 4px rgba(0,0,0,.12)); }
 
   /* 2 인사말 — 한 화면 */
-  .greet-sec { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 64px 28px; }
   .greeting { line-height: 2; margin: 32px 0; }
   .parents { line-height: 2; }
   .parents b { font-weight: 700; }
   .parents .dot { color: var(--sub); }
 
   /* 3 장면 — 실크 커튼 */
-  .scene1 { position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; background: var(--bg); }
+  .scene1 { position: relative; display: block; padding: 0; background: var(--bg); }
   .scene-sticky { position: relative; height: 100%; overflow: hidden; }
   .scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
   .scene-dim { position: absolute; inset: 0; background: rgba(0,0,0,.22); }
@@ -180,7 +188,7 @@
 
   /* 효과 끄기 (?still 또는 동작 줄이기): 최종 모습으로 바로 보인다 */
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
-  .still .petals { display: none; }
+  .still .petals, .still .nav-btn { display: none; }
   .still .scene-photo { transform: none; }
   .still .scene-text { opacity: 1; transform: none; }
   .still .viewer { opacity: 1; }
@@ -218,7 +226,6 @@
         <div class="cover-meta"><span id="cover-when"></span><br><span id="cover-venue"></span></div>
       </div>
     </div>
-    <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M5 3l7 6 7-6" opacity=".35"/><path d="M5 12l7 6 7-6" opacity=".65"/><path d="M5 21l7 6 7-6"/></svg></div>
   </section>
 
   <!-- 2 인사말 (한 화면) -->
@@ -263,7 +270,7 @@
   </section>
 
   <!-- 6 오시는 길 -->
-  <section class="reveal">
+  <section class="reveal" id="location-sec">
     <div class="label">Location</div>
     <h2 class="title">오시는 길</h2>
     <p class="venue-name" id="venue-name"></p>
@@ -286,7 +293,7 @@
   </section>
 
   <!-- 8 엔딩 -->
-  <section class="ending reveal">
+  <section class="ending reveal" id="ending-sec">
     <div class="label">Thank You</div>
     <h2 class="title" id="ending-title"></h2>
     <img id="ending-photo" alt="">
@@ -294,6 +301,10 @@
     <button type="button" class="share" id="copy-link"><svg class="icon"><use href="#i-link"/></svg>청첩장 링크 복사하기</button>
   </section>
 </main>
+
+<!-- 위아래 이동 버튼 -->
+<button type="button" class="nav-btn prev off" id="nav-prev" aria-label="이전 화면"><svg viewBox="0 0 24 30"><path d="M5 27l7-6 7 6" opacity=".35"/><path d="M5 18l7-6 7 6" opacity=".65"/><path d="M5 9l7-6 7 6"/></svg></button>
+<button type="button" class="nav-btn next intro" id="nav-next" aria-label="다음 화면"><svg viewBox="0 0 24 30"><path d="M5 3l7 6 7-6" opacity=".35"/><path d="M5 12l7 6 7-6" opacity=".65"/><path d="M5 21l7 6 7-6"/></svg></button>
 
 <!-- 갤러리 크게 보기 -->
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
@@ -596,10 +607,90 @@
   }
   function onScrollFrame() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
-  // 스크롤: 자동 이동 없이 자유 스크롤
   window.addEventListener('scroll', onScrollFrame, { passive: true });
   window.addEventListener('resize', onScrollFrame);
   frame();
+
+  // 11회차: 영역마다 한 화면. 직접 스크롤은 막고, 버튼·손가락 밀기·휠·키보드로 한 칸씩 부드럽게 이동한다
+  var pages = Array.prototype.filter.call(document.querySelectorAll('main > section'), function (s) { return !s.hidden; });
+  var DARK = { cover: 1, scene1: 1 };
+  // 내용이 화면보다 길면 .fit 상자를 줄여서 맞춘다
+  pages.forEach(function (s) {
+    if (DARK[s.id]) return;
+    var box = el('div', { 'class': 'fit' });
+    while (s.firstChild) box.appendChild(s.firstChild);
+    s.appendChild(box);
+  });
+  function fitAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.fit'), function (f) {
+      f.style.transform = '';
+      var s = f.parentNode, cs = getComputedStyle(s);
+      var avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var k = Math.min(1, avail / Math.max(1, f.offsetHeight));
+      if (k < 1) f.style.transform = 'scale(' + k.toFixed(4) + ')';
+    });
+  }
+  fitAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener('load', fitAll);
+
+  var PAGED = !STILL, cur = 0, moving = false, lastMove = 0, navPrev = $('nav-prev'), navNext = $('nav-next');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (PAGED) { document.documentElement.classList.add('paged'); window.scrollTo(0, 0); }
+  function updateNav() {
+    navPrev.classList.toggle('off', cur === 0);
+    navNext.classList.toggle('off', cur === pages.length - 1);
+    document.documentElement.classList.toggle('on-dark', !!DARK[pages[cur].id]);
+  }
+  function easeIO(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function go(i) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    if (i === cur || moving) return;
+    cur = i; navNext.classList.remove('intro'); updateNav();
+    var from = window.scrollY, to = pages[i].offsetTop;
+    if (STILL) { window.scrollTo(0, to); return; }
+    moving = true;
+    var start = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - start) / 800);
+      window.scrollTo(0, from + (to - from) * easeIO(k));
+      if (k < 1) requestAnimationFrame(step); else { moving = false; lastMove = performance.now(); }
+    })(start);
+  }
+  function busy() { return moving || performance.now() - lastMove < 300 || !viewer.hidden; }
+  navPrev.addEventListener('click', function () { go(cur - 1); });
+  navNext.addEventListener('click', function () { go(cur + 1); });
+  updateNav();
+  if (PAGED) {
+    // 휠: 입력이 0.2초 넘게 끊겼다가 다시 시작될 때만 한 칸 (관성 입력 무시)
+    var lastWheel = 0;
+    window.addEventListener('wheel', function (e) {
+      if (!viewer.hidden) return;
+      e.preventDefault();
+      var now = performance.now(), fresh = now - lastWheel > 200; lastWheel = now;
+      if (!fresh || busy() || Math.abs(e.deltaY) < 2) return;
+      go(cur + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+    // 손가락 밀기: 50px 넘게 밀고 떼면 한 칸
+    var ty = null;
+    document.addEventListener('touchstart', function (e) { ty = viewer.hidden ? e.touches[0].clientY : null; }, { passive: true });
+    document.addEventListener('touchmove', function (e) { if (viewer.hidden) e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchend', function (e) {
+      if (ty === null) return;
+      var dy = ty - e.changedTouches[0].clientY; ty = null;
+      if (busy()) return;
+      if (dy > 50) go(cur + 1); else if (dy < -50) go(cur - 1);
+    }, { passive: true });
+    // 키보드
+    document.addEventListener('keydown', function (e) {
+      if (!viewer.hidden) return;
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { e.preventDefault(); if (!busy()) go(cur + 1); }
+      else if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); if (!busy()) go(cur - 1); }
+    });
+    // 화면 크기가 바뀌면 지금 화면에 다시 맞춘다
+    window.addEventListener('resize', function () { fitAll(); if (!moving) window.scrollTo(0, pages[cur].offsetTop); });
+  }
 
   // 터치하면 하트
   var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-7.5-10.6A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8C19.5 16.3 12 21 12 21z"/></svg>';
