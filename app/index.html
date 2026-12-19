@@ -85,16 +85,12 @@
   .parents .dot { color: var(--sub); }
 
   /* 3 장면 — 실크 커튼 */
-  .scene1 { position: relative; height: 250vh; padding: 0; background: var(--bg); }
-  .scene-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .scene1 { position: relative; height: 100vh; height: 100svh; min-height: 640px; padding: 0; background: var(--bg); }
+  .scene-sticky { position: relative; height: 100%; overflow: hidden; }
   .scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
   .scene-dim { position: absolute; inset: 0; background: rgba(0,0,0,.22); }
-  .scene-blur { position: absolute; inset: 0; z-index: 1; overflow: hidden; -webkit-clip-path: url(#curtain-clip); clip-path: url(#curtain-clip); }
-  .scene-blur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) saturate(1.1) brightness(1.06); transform: scale(1.12); will-change: transform; }
-  .scene-blur::after { content: ""; position: absolute; inset: 0; background: rgba(250,244,236,.18); }
-  .clip-svg { position: absolute; width: 0; height: 0; }
-  .curtain { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-  .scene-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; opacity: 0; }
+  .scene-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .scene1.in .scene-text { opacity: 1; transform: none; }
   .scene-script { font-family: var(--script); font-size: 54px; line-height: 1.1; text-shadow: 0 2px 20px rgba(0,0,0,.3); }
   .scene-date { font-family: var(--en); font-size: 15px; letter-spacing: .3em; margin-top: 12px; }
 
@@ -184,11 +180,9 @@
 
   /* 효과 끄기 (?still 또는 동작 줄이기): 최종 모습으로 바로 보인다 */
   .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
-  .still .petals, .still .curtain, .still .scene-blur { display: none; }
-  .still .scene1 { height: auto; }
-  .still .scene-sticky { position: relative; }
+  .still .petals { display: none; }
   .still .scene-photo { transform: none; }
-  .still .scene-text { opacity: 1; }
+  .still .scene-text { opacity: 1; transform: none; }
   .still .viewer { opacity: 1; }
 </style>
 </head>
@@ -240,9 +234,6 @@
     <div class="scene-sticky">
       <img class="scene-photo" id="s1-photo" alt="">
       <div class="scene-dim"></div>
-      <div class="scene-blur" id="s1-blur" aria-hidden="true"><img id="s1-blur-photo" alt=""></div>
-      <canvas class="curtain" id="curtain" aria-hidden="true"></canvas>
-      <svg class="clip-svg" width="0" height="0" aria-hidden="true"><clipPath id="curtain-clip" clipPathUnits="userSpaceOnUse"><path id="clip-l" d="M0 0H9999V9999H0Z"/><path id="clip-r" d=""/></clipPath></svg>
       <div class="scene-text" id="s1-text">
         <div class="scene-script">Save the Date</div>
         <div class="scene-date" id="s1-date"></div>
@@ -397,7 +388,7 @@
   });
 
   // 3 장면
-  $('s1-photo').src = $('s1-blur-photo').src = C.photos.scenes[0];
+  $('s1-photo').src = C.photos.scenes[0];
   $('s1-date').textContent = Y + '. ' + pad(M) + '. ' + pad(D) + '. ' + EN_WEEK[wd];
 
   // 4 예식일 — 달력
@@ -579,11 +570,16 @@
     items.forEach(function (s) { io.observe(s); });
   } else { items.forEach(function (s) { s.classList.add('in'); }); }
 
-  // 스크롤 연출: 진행 막대, 커버, 커튼 장면
+  // 장면 "Save the Date": 화면에 35% 이상 보이면 글자가 떠오른다
+  var s1 = $('scene1'), s1photo = $('s1-photo');
+  if ('IntersectionObserver' in window && !STILL) {
+    var io1 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { s1.classList.add('in'); io1.disconnect(); } }, { threshold: 0.35 });
+    io1.observe(s1);
+  } else s1.classList.add('in');
+
+  // 스크롤 연출: 진행 막대, 커버, 장면 사진
   var cover = $('cover'), coverWrap = $('cover-photo-wrap'), coverLayer = $('cover-layer');
-  var s1 = $('scene1'), s1photo = $('s1-photo'), s1text = $('s1-text');
-  var curtainP = 0, ticking = false;
-  function progressIn(sec, h) { var r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - h)); }
+  var ticking = false;
   function frame() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset, h = window.innerHeight;
@@ -594,11 +590,9 @@
     coverWrap.style.transform = 'scale(' + (1 + 0.15 * c) + ')';
     coverLayer.style.transform = 'translateY(' + (-c * 25) + '%)';
     coverLayer.style.opacity = String(Math.max(0, 1 - c * 1.3));
-    curtainP = progressIn(s1, h);
-    var open = smooth(curtainP / 0.7), t = clamp((curtainP - 0.6) / 0.3);
-    s1photo.style.transform = $('s1-blur-photo').style.transform = 'scale(' + (1.12 - 0.12 * open) + ')';
-    s1text.style.opacity = String(t);
-    s1text.style.transform = 'translateY(' + ((1 - t) * 24) + 'px)';
+    // 장면이 화면 아래에서 올라와 맨 위에 닿을 때까지 사진이 1.12배 → 1배
+    var k = clamp(1 - s1.getBoundingClientRect().top / h);
+    s1photo.style.transform = 'scale(' + (1.12 - 0.12 * k) + ')';
   }
   function onScrollFrame() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
@@ -720,83 +714,6 @@
     start();
   })();
 
-  // 투명 실크 커튼: 커튼 모양만큼 흐린 사진이 비치고(SVG clipPath), 그 위에 반투명 주름 결을 canvas로 그린다
-  if (!STILL) (function () {
-    var cv = $('curtain'), ctx = cv.getContext('2d'), W = 0, H = 0, running = false, visible = false;
-    var blur = $('s1-blur'), clipL = $('clip-l'), clipR = $('clip-r');
-    var dpr = Math.min(2, window.devicePixelRatio || 1), N = 22, SEG = 18;
-    // 주름 결 색: 기본 → 밝은 결 / 그림자 결 (반투명이라 뒤 사진이 비친다)
-    var BASE = [250, 244, 236, 0.10], HI = [255, 253, 249, 0.42], SH = [120, 100, 85, 0.16];
-    function mix(a, b, k) { return 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ',' + (a[3] + (b[3] - a[3]) * k).toFixed(3) + ')'; }
-    function tone(v) { return v >= 0 ? mix(BASE, HI, v) : mix(BASE, SH, -v); }
-    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
-    function geo(side, open, t) {
-      var width = (W / 2 + 8) * (1 - 0.88 * open), amp = 10 + 12 * (1 - open) + 6 * open;
-      return {
-        // 바깥 가장자리(u=0)는 화면 끝에 고정, 가운데로 갈수록·아래로 갈수록 크게 물결친다
-        x: function (u, yy) {
-          var k = Math.pow(Math.max(0, yy) / H, 1.3);
-          var x = u * width + Math.sqrt(u) * (amp * k * Math.sin(u * 14 + t * 1.6 + yy * 0.012) + 4 * Math.sin(u * 40 + t * 0.9));
-          return side < 0 ? x : W - x;
-        },
-        // 밑단: 걷힐수록 가운데 쪽이 위로 들려 묶은 커튼 모양
-        hem: function (u) { return H + 12 - open * H * 0.5 * Math.pow(u, 1.5) + 6 * Math.sin(u * 9 + t * 2); }
-      };
-    }
-    function outline(g) { // 커튼 한 폭의 바깥선 (SVG path 문자열: clipPath와 canvas가 같이 쓴다)
-      var d = 'M' + g.x(0, -10).toFixed(1) + ' -10', s, y, u;
-      for (s = 0; s <= SEG; s++) { y = -10 + (g.hem(1) + 10) * s / SEG; d += 'L' + g.x(1, y).toFixed(1) + ' ' + y.toFixed(1); }
-      for (s = SEG; s >= 0; s--) { u = s / SEG; y = g.hem(u); d += 'L' + g.x(u, y).toFixed(1) + ' ' + y.toFixed(1); }
-      return d + 'Z';
-    }
-    function panel(side, open, t) {
-      var g = geo(side, open, t), d = outline(g), y, s;
-      for (var i = 0; i < N; i++) {
-        var u0 = i / N, u1 = (i + 1) / N;
-        var gr = ctx.createLinearGradient(g.x(u0, 0), 0, g.x(u1, 0), 0);
-        gr.addColorStop(0, tone(0.9 * Math.sin(i * 1.1 + t * 0.5)));
-        gr.addColorStop(0.5, tone(0.9 * Math.sin((i + 0.5) * 1.1 + t * 0.5)));
-        gr.addColorStop(1, tone(0.9 * Math.sin((i + 1) * 1.1 + t * 0.5)));
-        ctx.fillStyle = gr; ctx.beginPath();
-        for (s = 0; s <= SEG; s++) { y = -10 + (g.hem(u0) + 10) * s / SEG; ctx.lineTo(g.x(u0, y), y); }
-        for (s = SEG; s >= 0; s--) { y = -10 + (g.hem(u1) + 10) * s / SEG; ctx.lineTo(g.x(u1, y), y); }
-        ctx.closePath(); ctx.fill();
-      }
-      ctx.save(); ctx.clip(new Path2D(d));
-      // 빛이 흐르는 띠: 6초에 한 번 위에서 아래로 비스듬히 지나간다
-      var by = ((t % 6) / 6) * H * 1.8 - H * 0.4, bw = W * 0.35;
-      var band = ctx.createLinearGradient(0, by - bw, W * 0.4, by + bw);
-      band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(0.5, 'rgba(255,255,255,.18)'); band.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = band; ctx.fillRect(0, 0, W, H);
-      // 위쪽 커튼봉 자리 그림자
-      var rod = ctx.createLinearGradient(0, 0, 0, 10);
-      rod.addColorStop(0, 'rgba(90,70,55,.15)'); rod.addColorStop(1, 'rgba(90,70,55,0)');
-      ctx.fillStyle = rod; ctx.fillRect(0, 0, W, 10);
-      ctx.restore();
-      // 가운데 쪽 끝단: 안쪽 그림자 14px + 흰 선 1px
-      ctx.beginPath();
-      for (s = 0; s <= SEG; s++) { y = -10 + (g.hem(1) + 10) * s / SEG; ctx.lineTo(g.x(1, y), y); }
-      ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(90,70,55,.06)'; ctx.stroke();
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke();
-      return d;
-    }
-    var t0 = performance.now();
-    function draw(now) {
-      if (!visible) { running = false; return; }
-      var t = (now - t0) / 1000, open = smooth(curtainP / 0.7), alpha = 1 - clamp((curtainP - 0.75) / 0.15);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      cv.style.opacity = blur.style.opacity = String(alpha);
-      if (alpha > 0) {
-        clipL.setAttribute('d', panel(-1, open, t));
-        clipR.setAttribute('d', panel(1, open, t + 1.7));
-      }
-      requestAnimationFrame(draw);
-    }
-    function start() { if (!running) { running = true; requestAnimationFrame(draw); } }
-    size(); window.addEventListener('resize', size);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(s1);
-    else { visible = true; start(); }
-  })();
 })();
 </script>
 </body>

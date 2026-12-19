@@ -14,6 +14,7 @@
 | 04 | 내 사진 폴더(my_photos) + form.txt로 내 정보 넣기 | [plans/04-my-info.md](plans/04-my-info.md) | 통과 (6개 중 6개) |
 | 05 | 첫 화면·인사말 고정 화면, 실크 커튼, 갤러리·계좌 디자인 개선, 연락하기·이야기·문구 빼기 | [plans/05-redesign.md](plans/05-redesign.md) | 통과 (11개 중 11개, 2개는 수정 후 통과) |
 | 06 | 실크 커튼을 투명 실크로 (뒤 사진이 흐리게 비침) | [plans/06-sheer-curtain.md](plans/06-sheer-curtain.md) | 통과 (5개 중 5개) |
+| 07 | 커튼 빼기 ("Save the Date"는 한 화면 사진으로) | [plans/07-remove-curtain.md](plans/07-remove-curtain.md) | 통과 (3개 중 3개) |
 
 - 최종 결과물: `app/index.html`, `app/content.js`, `app/photos/` (예시 사진 15장, 섹션 8개). 재현할 때는 04회차에서 `form.txt`·`my_photos/`의 내 정보·내 사진으로 바뀐다.
 - 최종 완성 화면: `screens/cover.png`(첫 화면), `screens/final.png`(전체)
