@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 청첩장 — 화면 목업</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root { --out:#EFEBE5; --bg:#FBF9F6; --bg2:#F4F0EA; --ink:#3A3532; --sub:#8A817A; --line:#E6DFD6; --card:#FFFFFF; --point:#B98A7E; --sun:#C96B5C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--out); font-family: "Gowun Batang", serif; color: var(--ink); word-break: keep-all; }
+  h1 { font-size: 22px; text-align: center; margin: 32px 0 4px; }
+  .desc { text-align: center; color: var(--sub); font-size: 14px; margin: 0 0 28px; }
+  .board { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 0 20px 48px; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shot > p { margin: 0; font-size: 13px; color: var(--sub); }
+  .phone { width: 390px; height: 844px; background: var(--bg); border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 10px #1D1B1A, 0 20px 50px rgba(0,0,0,.18); position: relative; transform: scale(.72); transform-origin: top center; margin-bottom: -236px; }
+  .label { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 13px; letter-spacing: .32em; color: var(--point); text-align: center; }
+  .title { font-weight: 700; font-size: 21px; letter-spacing: .06em; text-align: center; margin: 10px 0 0; }
+  section { padding: 56px 28px; text-align: center; }
+  /* 커버 */
+  .cover { height: 100%; position: relative; color: #fff; padding: 0; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.5)); }
+  .cover .big { position: absolute; top: 30%; left: 0; right: 0; transform: translateY(-50%); font-family: "Pinyon Script", cursive; font-size: 112px; line-height: .9; z-index: 1; text-shadow: 0 2px 16px rgba(0,0,0,.25); }
+  .cover .info { position: absolute; left: 0; right: 0; bottom: 64px; z-index: 1; }
+  .cover .names { font-weight: 700; font-size: 19px; letter-spacing: .08em; margin-bottom: 12px; }
+  .cover .meta { font-size: 14px; opacity: .9; line-height: 1.8; }
+  /* 인사말 */
+  .greet { line-height: 2; font-size: 16px; margin: 28px 0; }
+  .parents { font-size: 16px; line-height: 2; }
+  .parents b { font-weight: 700; }
+  .contact { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; font-size: 15px; }
+  .icons { display: flex; gap: 8px; }
+  .ib { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; background: var(--card); }
+  .ib svg { width: 18px; height: 18px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+  /* 예식일 */
+  .day { background: var(--bg2); height: 100%; }
+  .when { margin: 24px 0 20px; font-size: 16px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .cal span { height: 40px; display: grid; place-items: center; }
+  .cal .h { font-size: 13px; color: var(--sub); }
+  .cal .sun { color: var(--sun); }
+  .cal .on i { width: 34px; height: 34px; border-radius: 50%; background: var(--point); color: #fff; display: grid; place-items: center; font-style: normal; }
+  .count { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 28px 0 18px; }
+  .count div { width: 64px; height: 72px; background: var(--card); border-radius: 10px; display: flex; flex-direction: column; justify-content: center; }
+  .count b { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 30px; line-height: 1; }
+  .count small { font-family: "Cormorant Garamond", serif; font-size: 11px; letter-spacing: .2em; color: var(--sub); margin-top: 6px; }
+  .count em { font-style: normal; color: var(--sub); }
+  .dday { font-size: 16px; }
+  .dday .heart { color: var(--point); }
+  /* 오시는 길 + 계좌 */
+  .venue { font-weight: 700; font-size: 18px; margin: 24px 0 6px; }
+  .addr { font-size: 15px; color: var(--sub); }
+  .map { height: 180px; border-radius: 14px; margin: 18px 0 12px; background: repeating-linear-gradient(45deg, #ECE6DD 0 12px, #F2EDE6 12px 24px); display: grid; place-items: center; color: var(--sub); font-size: 13px; }
+  .btns { display: flex; gap: 8px; }
+  .pill { flex: 1; height: 44px; border: 1px solid var(--line); border-radius: 22px; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: var(--card); }
+  .acc { background: var(--bg2); padding: 40px 28px; }
+  .fold { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-top: 12px; text-align: left; }
+  .fold .hd { display: flex; justify-content: space-between; padding: 16px 18px; font-weight: 700; font-size: 15px; }
+  .fold .it { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 14px; }
+  .fold .it small { color: var(--sub); display: block; }
+  .copy { font-size: 13px; border: 1px solid var(--line); border-radius: 16px; padding: 4px 12px; }
+</style>
+</head>
+<body>
+<h1>모바일 청첩장 — 화면 목업</h1>
+<p class="desc">390×844 기준 · 주요 화면 4장 · 값은 docs/concept.md와 같다</p>
+<div class="board">
+
+  <div class="shot"><div class="phone">
+    <div class="cover">
+      <img src="assets/photos/cover.jpg" alt="">
+      <div class="big">05<br>22</div>
+      <div class="info">
+        <div class="names">김도윤 그리고 박서아</div>
+        <div class="meta">2027. 05. 22. 토요일 | 오후 12:30<br>라온웨딩홀 3층 그레이스홀</div>
+      </div>
+    </div>
+  </div><p>1 커버</p></div>
+
+  <div class="shot"><div class="phone">
+    <section>
+      <div class="label">INVITATION</div>
+      <div class="title">소중한 분들을 초대합니다</div>
+      <p class="greet">서로가 마주 보며 다져온 사랑을<br>이제 함께 한곳을 바라보며<br>걸어갈 수 있는 큰 사랑으로 키우고자 합니다.<br>저희 두 사람이 사랑의 이름으로<br>지켜나갈 수 있도록<br>앞날을 축복해 주시면 감사하겠습니다.</p>
+      <div class="parents">김정호 · 이미경의 장남 <b>도윤</b><br>박성민 · 최은영의 장녀 <b>서아</b></div>
+      <div class="contact">
+        <div class="row">신랑에게 연락하기 <span class="icons"><span class="ib"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ib"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span></span></div>
+        <div class="row">신부에게 연락하기 <span class="icons"><span class="ib"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ib"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span></span></div>
+      </div>
+    </section>
+  </div><p>2 인사말 · 연락하기</p></div>
+
+  <div class="shot"><div class="phone day">
+    <section>
+      <div class="label">WEDDING DAY</div>
+      <div class="when">2027년 5월 22일 토요일 오후 12시 30분</div>
+      <div class="cal">
+        <span class="h sun">일</span><span class="h">월</span><span class="h">화</span><span class="h">수</span><span class="h">목</span><span class="h">금</span><span class="h">토</span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span>1</span>
+        <span class="sun">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+        <span class="sun">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+        <span class="sun">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="on"><i>22</i></span>
+        <span class="sun">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span>
+        <span class="sun">30</span><span>31</span>
+      </div>
+      <div class="count"><div><b>154</b><small>DAYS</small></div><em>:</em><div><b>09</b><small>HOUR</small></div><em>:</em><div><b>30</b><small>MIN</small></div><em>:</em><div><b>00</b><small>SEC</small></div></div>
+      <div class="dday">도윤 <span class="heart">♥</span> 서아의 결혼식이 154일 남았습니다.</div>
+    </section>
+  </div><p>4 예식일 (달력 · D-day)</p></div>
+
+  <div class="shot"><div class="phone">
+    <section style="padding-bottom:28px">
+      <div class="label">LOCATION</div>
+      <div class="title">오시는 길</div>
+      <div class="venue">라온웨딩홀 3층 그레이스홀</div>
+      <div class="addr">서울특별시 중구 세종대로 110</div>
+      <div class="map">지도 (Google 지도 퍼가기)</div>
+      <div class="btns"><span class="pill">네이버 지도</span><span class="pill">카카오맵</span></div>
+    </section>
+    <div class="acc">
+      <div class="label">ACCOUNT</div>
+      <div class="title">마음 전하실 곳</div>
+      <div class="fold"><div class="hd">신랑측 계좌번호 <span>⌃</span></div>
+        <div class="it"><span><small>신랑 김도윤</small>국민은행 123456-01-234567</span><span class="copy">복사</span></div>
+        <div class="it"><span><small>아버지 김정호</small>신한은행 110-123-456789</span><span class="copy">복사</span></div>
+      </div>
+      <div class="fold"><div class="hd">신부측 계좌번호 <span>⌄</span></div></div>
+    </div>
+  </div><p>6·7 오시는 길 · 마음 전하실 곳</p></div>
+
+</div>
+</body>
+</html>
