@@ -70,8 +70,8 @@
   .cover-names { font-weight: 700; font-size: 19px; letter-spacing: .08em; margin-bottom: 12px; }
   .cover-names .ch { display: inline-block; animation: chIn .7s cubic-bezier(.2,.7,.2,1) both; }
   .cover-meta { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.9); animation: fadeIn 1s ease 2.2s both; }
-  .next-btn { position: absolute; z-index: 3; left: 50%; bottom: 28px; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; display: grid; place-items: center; animation: fadeIn 1s ease 2.6s both; }
-  .next-btn .icon { width: 22px; height: 22px; animation: bob 1.8s ease-in-out infinite; }
+  .scroll-hint { position: absolute; z-index: 3; left: 50%; bottom: 30px; width: 26px; height: 32px; margin-left: -13px; pointer-events: none; animation: fadeIn 1s ease 2.6s both; }
+  .scroll-hint svg { display: block; width: 26px; height: 32px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: bob 1.8s ease-in-out infinite; }
 
   /* 터치 하트 */
   .tap-heart { position: fixed; z-index: 300; left: 0; top: 0; pointer-events: none; }
@@ -218,7 +218,7 @@
         <div class="cover-meta"><span id="cover-when"></span><br><span id="cover-venue"></span></div>
       </div>
     </div>
-    <button type="button" class="next-btn" id="next-btn" aria-label="아래로 내려가기"><svg class="icon"><use href="#i-down"/></svg></button>
+    <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M5 3l7 6 7-6" opacity=".35"/><path d="M5 12l7 6 7-6" opacity=".65"/><path d="M5 21l7 6 7-6"/></svg></div>
   </section>
 
   <!-- 2 인사말 (한 화면) -->
@@ -596,10 +596,9 @@
   }
   function onScrollFrame() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
-  // 스크롤: 자동 이동 없이 자유 스크롤. 첫 화면 아래 화살표만 인사말로 부드럽게 내려간다
+  // 스크롤: 자동 이동 없이 자유 스크롤
   window.addEventListener('scroll', onScrollFrame, { passive: true });
   window.addEventListener('resize', onScrollFrame);
-  $('next-btn').addEventListener('click', function () { window.scrollTo({ top: $('greet').offsetTop, behavior: STILL ? 'auto' : 'smooth' }); });
   frame();
 
   // 터치하면 하트

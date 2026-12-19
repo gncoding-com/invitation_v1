@@ -17,6 +17,7 @@
 | 07 | 커튼 빼기 ("Save the Date"는 한 화면 사진으로) | [plans/07-remove-curtain.md](plans/07-remove-curtain.md) | 통과 (3개 중 3개) |
 | 08 | 앵커는 첫 화면 ↔ 인사말 경계에만 (휴대폰 터치 오작동 수정) | [plans/08-cover-anchor-only.md](plans/08-cover-anchor-only.md) | 8개 중 7개 통과, 08-6은 09회차에서 앵커를 빼서 확인하지 않음 |
 | 09 | 앵커 빼기 (자유 스크롤, 화살표 버튼만 남김) | [plans/09-remove-anchor.md](plans/09-remove-anchor.md) | 통과 (4개 중 4개) |
+| 10 | 첫 화면 아래 버튼을 세 줄 꺾쇠 스크롤 표시로 (누르는 기능 없음) | [plans/10-scroll-hint.md](plans/10-scroll-hint.md) | 통과 (4개 중 4개) |
 
 - 최종 결과물: `app/index.html`, `app/content.js`, `app/photos/` (예시 사진 15장, 섹션 8개). 재현할 때는 04회차에서 `form.txt`·`my_photos/`의 내 정보·내 사진으로 바뀐다.
 - 최종 완성 화면: `screens/cover.png`(첫 화면), `screens/final.png`(전체)
