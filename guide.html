@@ -80,8 +80,8 @@
 </header>
 
 <h1>모바일 청첩장,<br><em>똑같이 만들기</em></h1>
-<p class="lead">{{한 줄 소개}} 영상에서 본 결과물을, 코딩을 몰라도 AI에게 그대로 시켜서 만들 수 있어요.</p>
-<div class="hero-shot"><img src="docs/screens/final.png" alt="완성 화면"></div>
+<p class="lead">링크 하나로 보내는 모바일 청첩장. 사진, 인사말, 달력과 D-day, 갤러리, 오시는 길, 계좌 복사까지 한 페이지에 담겨요. 영상에서 본 결과물을, 코딩을 몰라도 AI에게 그대로 시켜서 만들 수 있어요.</p>
+<div class="hero-shot"><img src="docs/screens/cover.png" alt="완성 화면 첫 장면"></div>
 
 <h2><span class="num">01</span>준비물</h2>
 <div class="card">
@@ -120,12 +120,28 @@
 
 <h2><span class="num">03</span>완성된 결과물 쓰는 법</h2>
 <div class="card">
-  {{결과물 사용법: 무엇을 누르면 무엇이 되는지, 내 정보로 바꾸는 방법}}
+  <h3 style="margin-top:0">미리 보기</h3>
+  <p><code>app</code> 폴더의 <code>index.html</code>을 더블클릭하면 청첩장이 열려요. 처음에는 예시 이름과 샘플 사진이 들어 있어요.</p>
+  <h3>내 정보로 바꾸기</h3>
+  <p>청첩장에 들어가는 내용은 전부 <code>app/content.js</code> 한 파일에 있어요. 직접 고치지 않아도 돼요. Claude에게 이렇게 말하세요.</p>
+  <div class="prompt has-copy"><button class="copy" type="button">복사</button><pre>청첩장을 내 정보로 바꾸고 싶어. 새 회차 기획서를 먼저 쓰고, content.js에 들어갈 정보(신랑·신부 이름, 부모님 성함, 예식 날짜와 시간, 예식장 이름과 주소, 교통 안내, 계좌, 연락처, 인사말)를 하나씩 물어봐줘.</pre></div>
+  <h3>내 사진 넣기</h3>
+  <p>사진 파일을 <code>app/photos</code> 폴더에 넣고 Claude에게 말하세요.</p>
+  <div class="prompt has-copy"><button class="copy" type="button">복사</button><pre>app/photos 폴더에 내 사진을 넣었어. 첫 화면 사진, 갤러리 사진, 마지막 사진으로 쓸 파일을 골라서 content.js에 넣고, 샘플 사진 파일은 지워줘. 바꾼 화면을 열어서 보여줘.</pre></div>
+  <p class="note">첫 화면 사진은 세로 사진이 잘 어울려요. 갤러리 사진은 몇 장이든 괜찮아요.</p>
 </div>
 
 <h2><span class="num">04</span>휴대폰에서 보기 · 링크로 공유하기</h2>
 <div class="card">
-  {{배포 방법을 비개발자 기준으로 단계별로. 예: Netlify Drop에 app 폴더를 끌어다 놓기 → 주소 복사 → 카톡으로 보내기}}
+  <ol class="steps">
+    <li><strong>Netlify Drop 열기</strong><span>브라우저에서 <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>에 들어가요. 무료예요.</span></li>
+    <li><strong>app 폴더 끌어다 놓기</strong><span>압축을 푼 폴더 안의 <code>app</code> 폴더를 통째로 화면에 끌어다 놓아요. 몇 초 뒤 <code>○○○.netlify.app</code> 주소가 생겨요.</span></li>
+    <li><strong>링크 오래 쓰기</strong><span>화면 안내에 따라 무료 계정에 연결(Claim)하면 링크가 계속 유지돼요. 가입은 직접 해 주세요.</span></li>
+    <li><strong>카카오톡으로 보내기</strong><span>생긴 주소를 복사해서 보내면 끝이에요. 내 휴대폰에서 먼저 열어 확인해 보세요.</span></li>
+  </ol>
+  <p>카카오톡 미리보기에 사진이 나오게 하려면, 주소가 생긴 뒤 Claude에게 이렇게 말하세요.</p>
+  <div class="prompt has-copy"><button class="copy" type="button">복사</button><pre>청첩장 주소가 https://내주소.netlify.app 이야. index.html의 공유 미리보기(og:title, og:description, og:image)를 내 정보와 이 주소에 맞게 고쳐줘. og:image는 전체 주소로 적어줘.</pre></div>
+  <p class="note">내용을 고친 뒤에는 2번처럼 app 폴더를 다시 끌어다 놓으면 새 내용으로 바뀌어요. (계정에 연결한 경우 내 사이트의 "Deploys" 화면에서 다시 올려요)</p>
 </div>
 <p class="note">배포는 "가게 오픈"이에요. 내 컴퓨터에만 있던 화면을 누구나 주소로 들어올 수 있게 여는 거예요.</p>
 
@@ -138,7 +154,10 @@
     <tr><td>내 정보로 바꾸고 싶어요</td><td>"이름, 날짜 같은 내용을 내 정보로 바꾸고 싶어. 새 회차 기획서를 먼저 쓰고, 나한테 필요한 정보를 물어봐줘."</td></tr>
     <tr><td>영상과 화면이 달라요</td><td>"완성 화면을 docs/screens/final.png, docs/concept.md와 비교해서 다른 점을 전부 찾아 고쳐줘."</td></tr>
     <tr><td>오류 메시지가 나왔어요</td><td>"방금 나온 오류가 무슨 뜻인지 쉽게 설명하고, 고친 다음 그 단계의 테스트를 다시 해줘."</td></tr>
-    {{결과물별 "막혔을 때" 행 — docs/prompts.md의 표와 같게}}
+    <tr><td>내용을 바꿨더니 화면이 하얘요</td><td>"content.js를 고친 뒤로 화면이 하얗게 나와. 쉼표나 따옴표가 빠진 곳이 있는지 찾아서 고치고, 화면을 열어 확인해줘."</td></tr>
+    <tr><td>사진이 안 나와요</td><td>"content.js에 적힌 사진 파일 이름과 app/photos 폴더의 실제 파일 이름이 같은지(대소문자, 확장자 포함) 확인하고 맞춰줘."</td></tr>
+    <tr><td>지도가 엉뚱한 곳을 보여줘요</td><td>"예식장 주소를 도로명 주소로 바꿔서 지도와 길찾기 버튼이 정확한 위치를 보여주게 해줘. 주소는 ○○○이야."</td></tr>
+    <tr><td>카톡 미리보기에 사진이 안 나와요</td><td>"index.html의 og:image를 배포한 전체 주소(https://…/photos/cover.jpg)로 바꿔줘."</td></tr>
   </tbody>
 </table>
 
@@ -153,7 +172,8 @@
     <tr><td><code>docs/prompts.md</code></td><td>영상에서 실제로 쓴 프롬프트 전부</td></tr>
     <tr><td><code>docs/concept.md</code></td><td>컨셉과 디자인 가이드 (색, 글꼴, 문구, 배치)</td></tr>
     <tr><td><code>docs/mockup.html</code></td><td>화면 목업</td></tr>
-    <tr><td><code>docs/screens/</code></td><td>최종 완성 화면</td></tr>
+    <tr><td><code>docs/screens/</code></td><td>최종 완성 화면 (첫 화면 <code>cover.png</code>, 전체 <code>final.png</code>)</td></tr>
+    <tr><td><code>docs/assets/photos/</code></td><td>샘플 사진 11장 (나중에 내 사진으로 바꿔요)</td></tr>
     <tr><td><code>CLAUDE.md</code></td><td>AI가 지킬 규칙과 개발 대전제 (건드리지 않아도 돼요)</td></tr>
   </tbody>
 </table>
