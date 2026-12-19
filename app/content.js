@@ -54,10 +54,29 @@ window.INVITE = {
     gallery: [                   // 갤러리 사진 (몇 장이든 괜찮아요)
       "photos/g1.jpg", "photos/g2.jpg", "photos/g3.jpg",
       "photos/g4.jpg", "photos/g5.jpg", "photos/g6.jpg",
-      "photos/g7.jpg", "photos/g8.jpg", "photos/g9.jpg"
+      "photos/g7.jpg", "photos/g8.jpg", "photos/g9.jpg",
+      "photos/g10.jpg", "photos/g11.jpg", "photos/g12.jpg"
+    ],
+    scenes: [                    // 화면 전체로 크게 나오는 장면 사진 2장
+      "photos/scene1.jpg",       // 1: 원에서 화면 전체로 열리는 사진 ("Save the Date")
+      "photos/scene2.jpg"        // 2: 아래 quote 문구가 올라가는 사진
     ],
     ending: "photos/ending.jpg"  // 마지막 "감사합니다" 사진
   },
+
+  // 우리의 이야기 (스크롤하면 가로로 지나가는 카드, 몇 장이든 괜찮아요)
+  story: [
+    { photo: "photos/story1.jpg", year: "2021", text: "처음 만난 봄날" },
+    { photo: "photos/story2.jpg", year: "2023", text: "함께 오른 언덕" },
+    { photo: "photos/story3.jpg", year: "2025", text: "같은 길을 걷기로 한 날" },
+    { photo: "photos/story4.jpg", year: "2027", text: "그리고, 우리의 결혼" }
+  ],
+
+  // 장면 사진 2 위에 나오는 문구 (한 줄씩)
+  quote: [
+    "서로의 가장 좋은 친구로",
+    "평생을 함께하겠습니다."
+  ],
 
   // 교통 안내 (type은 subway, bus, parking 중 하나)
   transport: [
