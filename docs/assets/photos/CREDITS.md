@@ -20,4 +20,3 @@
 | g10.jpg | 흰색·녹색 꽃다발 | nikki gibson | https://unsplash.com/photos/UQl_-yabQiA | photo-1595467959554-9ffcbf37f10f | 1000 · 78 |
 | g11.jpg | 꽃다발 위 결혼반지 | Beatriz Pérez Moya | https://unsplash.com/photos/M2T1j-6Fn8w | photo-1515934751635-c81c6bc9a2d8 | 1000 · 78 |
 | g12.jpg | 잔디밭을 걷는 커플 (멀리서) | Adele De Bruyn | https://unsplash.com/photos/2aWbDpMXGpU | photo-1615809851031-b6a52b8288b9 | 1000 · 78 |
-| scene1.jpg | 하늘 아래 손잡은 두 사람 실루엣 | Jonathan Borba | https://unsplash.com/photos/qRNctETJJ_c | photo-1550713450-94c9b4fc9f25 | 1400 · 78 |

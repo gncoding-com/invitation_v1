@@ -1,0 +1,13 @@
+[
+  { "wait": 3200 },
+  { "tap": "#nav-next" }, { "wait": 1700 },
+  { "swipe": 200 }, { "wait": 1700 },
+  { "tap": "#gallery button:nth-child(2)" }, { "wait": 1300 },
+  { "tap": "#viewer-close" }, { "wait": 700 },
+  { "swipe": 200 }, { "wait": 1900 },
+  { "swipe": 200 }, { "wait": 1600 },
+  { "tap": ".t-tab:nth-child(2)" }, { "wait": 900 },
+  { "swipe": 200 }, { "wait": 1500 },
+  { "swipe": 200 }, { "wait": 1900 },
+  { "tap": "#pager button:nth-child(1)" }, { "wait": 1600 }
+]

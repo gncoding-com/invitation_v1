@@ -55,9 +55,6 @@ window.INVITE = {
       "photos/g7.jpg", "photos/g8.jpg", "photos/g9.jpg",
       "photos/g10.jpg", "photos/g11.jpg", "photos/g12.jpg"
     ],
-    scenes: [                    // "Save the Date" 화면 전체 사진 1장
-      "photos/scene1.jpg"
-    ],
     ending: "photos/ending.jpg"  // 마지막 "감사합니다" 사진
   },
 
