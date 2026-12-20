@@ -22,6 +22,7 @@
 | 12 | "오시는 길"이 줄어 보이지 않게 (교통 안내 탭, 지도·엔딩 사진 높이 맞춤) | [plans/12-location-fit.md](plans/12-location-fit.md) | 통과 (5개 중 5개, 1개는 수정 후 통과) |
 | 13 | 화살표는 첫 화면 아래 것만 | [plans/13-cover-arrow-only.md](plans/13-cover-arrow-only.md) | 통과 (5개 중 5개) |
 | 14 | 이동 중에도 넘기기, 위쪽 페이지 표시, "Save the Date" 빼기, 갤러리를 예식일 앞으로 | [plans/14-pager-reorder.md](plans/14-pager-reorder.md) | 통과 (7개 중 7개, 1개는 수정 후 통과) |
+| 15 | 임페커블 점검(글자 대비·크게 보기 초점) + 누름·계좌 복사 반응 다듬기 | [plans/15-polish-motion.md](plans/15-polish-motion.md) | 통과 (5개 중 5개, 15-3 실제 누름은 휴대폰 확인 대기) |
 
 - 최종 결과물: `app/index.html`, `app/content.js`, `app/photos/` (예시 사진 14장, 화면 7개). 재현할 때는 04회차에서 `form.txt`·`my_photos/`의 내 정보·내 사진으로 바뀐다.
 - 최종 완성 화면: `screens/cover.png`(첫 화면), `screens/final.png`(전체)
