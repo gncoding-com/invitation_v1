@@ -34,7 +34,7 @@
   ],
   "reel": {
     "badge": "14회차 → 16초",
-    "next": ["다음 결과물은 오픈톡방 투표로"],
+    "next": [],
     "timelapse": [
       { "image": "docs/evidence/01-1.png", "round": "01", "frames": 40, "prompt": "청첩장으로 시작하는데, 사진이랑 텍스트, 계좌랑 식장 위치 넣을 수 있어야 해. 디자인은 실제 레퍼런스 체크해서 만들어." },
       { "image": "docs/evidence/01-2.png", "round": "01", "frames": 60, "scroll": true, "prompt": "청첩장으로 시작하는데, 사진이랑 텍스트, 계좌랑 식장 위치 넣을 수 있어야 해. 디자인은 실제 레퍼런스 체크해서 만들어." },
