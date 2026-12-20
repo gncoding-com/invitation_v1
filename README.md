@@ -100,7 +100,7 @@ git clone https://github.com/gncoding-com/invitation_v1.git
 | `app/content.js` | 모든 문구·사진·계좌. 내용만 바꿀 때는 이 파일만 고치면 돼요 |
 | `form.txt`, `my_photos/` | 비개발자용 입력지와 사진 폴더 |
 | `docs/concept.md` | 디자인 값(색·글꼴·크기)과 "하지 않는 것" |
-| `docs/plans/` | 01~14회차 기획서 — 구현 내용, 테스트 시나리오, 완료 조건, 테스트 결과 |
+| `docs/plans/` | 01~15회차 기획서 — 구현 내용, 테스트 시나리오, 완료 조건, 테스트 결과 |
 | `docs/prompts.md` | 회차마다 실제로 쓴 프롬프트와 "막혔을 때" 표 |
 
 원작자와 같은 방식(요청마다 기획서 → 구현 → 실제 화면 확인 → 결과 기록)으로 이어 가려면 처음에 이렇게 말해 주세요.
@@ -132,5 +132,5 @@ AI에게 그대로 말하면 돼요.
 
 ---
 
-기본 청첩장을 먼저 빠르게 만든 뒤, 휴대폰에서 넘겨 보며 디자인과 쓰는 느낌을 13번에 걸쳐 다듬었어요. 전 과정은 [`docs/plan.md`](docs/plan.md)에 있어요.
+기본 청첩장을 먼저 빠르게 만든 뒤, 휴대폰에서 넘겨 보며 디자인과 쓰는 느낌을 14번에 걸쳐 다듬었어요. 마지막에는 글자가 잘 읽히는지 대비를 재서 색을 고치고, 버튼을 누를 때와 계좌를 복사할 때의 반응을 다듬었어요. 전 과정은 [`docs/plan.md`](docs/plan.md)에 있어요.
 화면 속 이름·계좌·연락처는 모두 예시 값이에요. 사진은 [Unsplash](https://unsplash.com/license) 무료 사진이며 작가 목록은 [`docs/assets/photos/CREDITS.md`](docs/assets/photos/CREDITS.md)에 있어요.
