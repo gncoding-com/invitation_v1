@@ -1,13 +1,15 @@
 [
-  { "wait": 1800 },
-  { "tap": "#cover" }, { "wait": 1000 },
-  { "tap": "#nav-next" }, { "wait": 2600 },
-  { "swipe": 200 }, { "wait": 2300 },
-  { "tap": "#gallery button:nth-child(2)" }, { "wait": 2100 },
-  { "tap": "#viewer-close" }, { "wait": 400 },
-  { "swipe": 200 }, { "wait": 2800 },
-  { "swipe": 200 }, { "wait": 2600 },
-  { "tap": ".t-tab:nth-child(2)" }, { "wait": 2000 },
-  { "swipe": 200 }, { "wait": 4000 },
-  { "swipe": 200 }, { "wait": 5000 }
+  { "wait": 3000 },
+  { "tap": "#cover" }, { "wait": 2200 },
+  { "tap": "#nav-next" }, { "wait": 5000 },
+  { "swipe": 200 }, { "wait": 3500 },
+  { "tap": "#gallery button:nth-child(2)" }, { "wait": 2600 },
+  { "tap": "#viewer-next" }, { "wait": 2600 },
+  { "tap": "#viewer-close" }, { "wait": 800 },
+  { "swipe": 200 }, { "wait": 5000 },
+  { "swipe": 200 }, { "wait": 3500 },
+  { "tap": ".t-tab:nth-child(2)" }, { "wait": 3000 },
+  { "swipe": 200 }, { "wait": 2500 },
+  { "tap": "#acc-list-0 .acc-copy" }, { "wait": 3000 },
+  { "swipe": 200 }, { "wait": 7000 }
 ]
